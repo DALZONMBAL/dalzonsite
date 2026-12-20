@@ -1,4 +1,4 @@
-const CACHE_NAME = "dalzon-enterprise-v1";
+const CACHE_NAME = "dalzon-enterprise-v2";
 const OFFLINE_URL = "/offline.html";
 
 const CORE_ASSETS = [
