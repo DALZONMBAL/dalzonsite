@@ -4,23 +4,24 @@
   "description": "DALZON ENTERPRISE — Dans toutes les nouvelles technologies. Innovation, éducation numérique et impact en RDC.",
   "lang": "fr",
   "dir": "ltr",
-
   "start_url": "/",
   "scope": "/",
-
   "display": "standalone",
   "orientation": "portrait-primary",
-
   "background_color": "#08111f",
   "theme_color": "#08111f",
-
   "categories": [
     "business",
     "education",
     "technology"
   ],
-
   "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
     {
       "src": "https://i.postimg.cc/25ybsY08/1782158628703.jpg",
       "sizes": "192x192",
