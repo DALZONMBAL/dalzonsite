@@ -910,6 +910,98 @@
        FILTERS / GALLERY
     ========================== */
 
+    .project {
+      min-height: 0;
+      padding: 30px;
+      padding-bottom: 26px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .project h3 {
+      margin: 30px 0 12px;
+      padding-right: 70px;
+      letter-spacing: -.8px;
+    }
+
+    .project-icon {
+      top: 26px;
+      right: 26px;
+      bottom: auto;
+      width: 58px;
+      height: 58px;
+      font-size: 22px;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 18px;
+    }
+
+    .project-tags span,
+    .project-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 10px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: rgba(50,140,255,.07);
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    .project-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      margin-top: auto;
+      padding-top: 20px;
+    }
+
+    .project-link {
+      margin-top: 0;
+      min-height: 32px;
+    }
+
+    .project-link:hover {
+      color: var(--primary-2);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .ecosystem-note {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      margin-top: 24px;
+      padding: 22px 25px;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      background: var(--surface);
+      backdrop-filter: blur(18px);
+    }
+
+    .ecosystem-note > i {
+      color: var(--primary);
+      font-size: 22px;
+      margin-top: 3px;
+    }
+
+    .ecosystem-note p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.75;
+    }
+
+    .ecosystem-note strong {
+      color: var(--text);
+    }
+
     .filters {
       display: flex;
       flex-wrap: wrap;
@@ -1814,7 +1906,7 @@
 
             <i class="fa-solid fa-circle-nodes"></i>
 
-            Technologie · Innovation · Impact
+            DANS TOUTES LES NOUVELLES TECHNOLOGIES
 
           </div>
 
@@ -1899,61 +1991,61 @@
 
             <div
               class="stat-number"
+              data-target="8"
+            >
+              0
+            </div>
+
+            <p>
+              Projets & initiatives
+            </p>
+
+          </div>
+
+
+          <div class="stat">
+
+            <div
+              class="stat-number"
+              data-target="6"
+            >
+              0
+            </div>
+
+            <p>
+              Domaines d'intervention
+            </p>
+
+          </div>
+
+
+          <div class="stat">
+
+            <div
+              class="stat-number"
+              data-target="1"
+            >
+              0
+            </div>
+
+            <p>
+              Ancrage en RDC
+            </p>
+
+          </div>
+
+
+          <div class="stat">
+
+            <div
+              class="stat-number"
               data-target="4"
             >
               0
             </div>
 
             <p>
-              Projets majeurs
-            </p>
-
-          </div>
-
-
-          <div class="stat">
-
-            <div
-              class="stat-number"
-              data-target="10"
-            >
-              0
-            </div>
-
-            <p>
-              Solutions développées
-            </p>
-
-          </div>
-
-
-          <div class="stat">
-
-            <div
-              class="stat-number"
-              data-target="100"
-            >
-              0
-            </div>
-
-            <p>
-              % Innovation
-            </p>
-
-          </div>
-
-
-          <div class="stat">
-
-            <div
-              class="stat-number"
-              data-target="24"
-            >
-              0
-            </div>
-
-            <p>
-              Heures sur 24
+              Axes stratégiques
             </p>
 
           </div>
@@ -1980,7 +2072,7 @@
           </div>
 
           <h2>
-            Une vision pensée pour demain.
+            La technologie au service des idées et des communautés.
           </h2>
 
           <p>
@@ -2393,149 +2485,90 @@
     ========================== -->
 
     <section id="projets">
-
       <div class="container">
-
         <div class="section-head reveal">
-
-          <div class="section-kicker">
-            Nos projets
-          </div>
-
-          <h2>
-            Des idées qui deviennent des produits.
-          </h2>
-
-          <p>
-
-            Découvrez quelques-uns des écosystèmes développés autour
-            de la vision Dalzon.
-
-          </p>
-
+          <div class="section-kicker">L'écosystème DALZON</div>
+          <h2>Des technologies qui prennent vie.</h2>
+          <p>De l'éducation numérique aux outils de création et de productivité, nous concevons des expériences utiles, accessibles et pensées pour les réalités africaines. Explorez nos plateformes, nos produits et nos projets en développement.</p>
         </div>
-
-
         <div class="projects">
-
           <article class="project reveal">
-
-            <span class="project-number">
-              01 / EDUCATION
-            </span>
-
-            <h3>
-              Dalzon Shule
-            </h3>
-
-            <p>
-
-              Une plateforme éducative pensée pour connecter l'école
-              et la maison grâce au numérique.
-
-            </p>
-
-            <a
-              href="https://dalzonshule.com/"
-              class="project-link"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-
-              Découvrir le projet
-
-              <i class="fa-solid fa-arrow-up-right-from-square"></i>
-
-            </a>
-
-            <div class="project-icon">
-              <i class="fa-solid fa-school"></i>
+            <span class="project-number">01 / ÉDUCATION NUMÉRIQUE</span>
+            <div class="project-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+            <h3>DALZON SHULE</h3>
+            <p>« Connecter l'École à la Maison ». Une plateforme de gestion scolaire qui rapproche établissements, directions, enseignants, élèves et familles : notes, présences, paiements et documents scolaires.</p>
+            <div class="project-tags"><span>EdTech</span><span>Gestion scolaire</span></div>
+            <div class="project-actions">
+              <a class="project-link" href="https://dalzonshule.com/" target="_blank" rel="noopener noreferrer">Site officiel <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+              <a class="project-link" href="https://app.dalzonshule.com/" target="_blank" rel="noopener noreferrer">Application <i class="fa-solid fa-arrow-right"></i></a>
             </div>
-
           </article>
-
-
           <article class="project reveal">
-
-            <span class="project-number">
-              02 / MOBILE
-            </span>
-
-            <h3>
-              Dalzon Mobile
-            </h3>
-
-            <p>
-
-              Une vision autour d'une technologie mobile adaptée
-              aux besoins et réalités du marché congolais.
-
-            </p>
-
-            <div class="project-icon">
-              <i class="fa-solid fa-mobile-screen"></i>
-            </div>
-
+            <span class="project-number">02 / CRÉATION NUMÉRIQUE</span>
+            <div class="project-icon"><i class="fa-solid fa-layer-group"></i></div>
+            <h3>DALZON BUILD</h3>
+            <p>Un espace dédié à la création et au développement de projets numériques, pour rendre la conception web plus accessible aux créateurs, entrepreneurs et organisations.</p>
+            <div class="project-tags"><span>Web</span><span>Création</span></div>
+            <div class="project-actions"><a class="project-link" href="https://dalzonbuild.dalzonshule.com/" target="_blank" rel="noopener noreferrer">Découvrir DALZON BUILD <i class="fa-solid fa-arrow-up-right-from-square"></i></a></div>
           </article>
-
-
           <article class="project reveal">
-
-            <span class="project-number">
-              03 / MUSIC
-            </span>
-
-            <h3>
-              NDULE+
-            </h3>
-
-            <p>
-
-              Une expérience numérique dédiée à la découverte et
-              à la diffusion des artistes et de la musique de Goma.
-
-            </p>
-
-            <div class="project-icon">
-              <i class="fa-solid fa-headphones"></i>
-            </div>
-
+            <span class="project-number">03 / MUSIQUE & CULTURE</span>
+            <div class="project-icon"><i class="fa-solid fa-headphones"></i></div>
+            <h3>NDULE+</h3>
+            <p>Une expérience musicale numérique tournée vers la découverte, la valorisation et la diffusion des artistes et des sonorités de Goma et d'ailleurs.</p>
+            <div class="project-tags"><span>Musique</span><span>Culture</span></div>
+            <div class="project-actions"><a class="project-link" href="https://ndule.dalzonshule.com/" target="_blank" rel="noopener noreferrer">Accéder à NDULE+ <i class="fa-solid fa-arrow-up-right-from-square"></i></a></div>
           </article>
-
-
           <article class="project reveal">
-
-            <span class="project-number">
-              04 / COMMUNITY
-            </span>
-
-            <h3>
-              Dalzon Community
-            </h3>
-
-            <p>
-
-              Des initiatives orientées vers l'impact social,
-              l'accompagnement et la création d'opportunités.
-
-            </p>
-
-            <div class="project-icon">
-              <i class="fa-solid fa-handshake"></i>
-            </div>
-
+            <span class="project-number">04 / FINTECH & OUTILS</span>
+            <div class="project-icon"><i class="fa-solid fa-wallet"></i></div>
+            <h3>DALZON MONEY</h3>
+            <p>Un projet d'outil financier numérique imaginé autour du suivi et de la gestion de valeurs en francs congolais et en dollars américains.</p>
+            <div class="project-tags"><span>Fintech</span><span>CDF · USD</span></div>
+            <div class="project-actions"><a class="project-link" href="https://github.com/DALZONMBAL/dalzonmoney" target="_blank" rel="noopener noreferrer">Voir le projet sur GitHub <i class="fa-brands fa-github"></i></a></div>
           </article>
-
+          <article class="project reveal">
+            <span class="project-number">05 / EXPÉRIENCE MOBILE</span>
+            <div class="project-icon"><i class="fa-solid fa-mobile-screen-button"></i></div>
+            <h3>DALZON HOME</h3>
+            <p>Une vision d'interface mobile et de lanceur Android, avec une identité visuelle immersive et une expérience pensée pour simplifier l'accès aux outils du quotidien.</p>
+            <div class="project-tags"><span>Android</span><span>Interface mobile</span></div>
+            <div class="project-actions"><a class="project-link" href="https://github.com/DALZONMBAL/DALZON-HOME" target="_blank" rel="noopener noreferrer">Explorer le dépôt <i class="fa-brands fa-github"></i></a></div>
+          </article>
+          <article class="project reveal">
+            <span class="project-number">06 / LABORATOIRE NUMÉRIQUE</span>
+            <div class="project-icon"><i class="fa-solid fa-flask"></i></div>
+            <h3>TESTE</h3>
+            <p>Un environnement de développement et d'expérimentation pour explorer des interfaces modernes, des outils numériques et des expériences connectées.</p>
+            <div class="project-tags"><span>Expérimentation</span><span>Web app</span></div>
+            <div class="project-actions">
+              <a class="project-link" href="https://teste.dalzonshule.com/" target="_blank" rel="noopener noreferrer">Ouvrir TESTE <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+              <a class="project-link" href="https://github.com/DALZONMBAL/teste" target="_blank" rel="noopener noreferrer">GitHub <i class="fa-brands fa-github"></i></a>
+            </div>
+          </article>
+          <article class="project reveal">
+            <span class="project-number">07 / COMMUNAUTÉ & IMPACT</span>
+            <div class="project-icon"><i class="fa-solid fa-people-group"></i></div>
+            <h3>DALZON COMMUNITY</h3>
+            <p>Une initiative de jeunesse fondée sur la solidarité, l'entraide, la formation et l'accompagnement des enfants et des jeunes vulnérables.</p>
+            <div class="project-tags"><span>Jeunesse</span><span>Impact social</span></div>
+            <div class="project-actions"><a class="project-link" href="https://dalzonentreprise.simdif.com/dalzon_communaut%C3%A9.html" target="_blank" rel="noopener noreferrer">Découvrir la communauté <i class="fa-solid fa-arrow-up-right-from-square"></i></a></div>
+          </article>
+          <article class="project reveal">
+            <span class="project-number">08 / TECHNOLOGIE MOBILE</span>
+            <div class="project-icon"><i class="fa-solid fa-microchip"></i></div>
+            <h3>DALZON MOBILE</h3>
+            <p>Une vision de marque technologique congolaise autour des appareils mobiles, des logiciels et des expériences adaptées aux usages locaux.</p>
+            <div class="project-tags"><span>Innovation</span><span>Vision produit</span></div>
+            <div class="project-actions"><span class="project-status"><i class="fa-solid fa-compass"></i> Concept en développement</span></div>
+          </article>
         </div>
-
+        <div class="ecosystem-note reveal">
+          <i class="fa-solid fa-circle-nodes"></i>
+          <p><strong>Un même cap : rendre la technologie utile.</strong><br>Chaque projet contribue à une ambition commune : développer les compétences, connecter les communautés et transformer les idées en solutions concrètes.</p>
+        </div>
       </div>
-
     </section>
-
-
-    <!-- =========================
-         REALISATIONS
-    ========================== -->
 
     <section id="realisations">
 
@@ -4014,7 +4047,7 @@
         </span>
 
         <span>
-          Innovation · Technologie · Impact
+          Dans toutes les nouvelles technologies
         </span>
 
       </div>
