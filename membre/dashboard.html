@@ -21,6 +21,17 @@ main{width:min(1160px,calc(100% - 36px));margin:34px auto 70px}.welcome{display:
 .loading{text-align:center;color:var(--muted);padding:25px;font-size:12px}.empty{color:var(--muted);font-size:11px;padding:10px 0}
 @media(max-width:760px){header{padding:0 15px}.user{display:none}main{margin-top:25px}.welcome{align-items:start;flex-direction:column}.wallet,.activity,.modules,.admin{grid-column:span 12}.module-grid{grid-template-columns:repeat(2,1fr)}.formrow{grid-template-columns:1fr 1fr}.formrow .field:first-child{grid-column:span 2}.formrow button{grid-column:span 2}.balance strong{font-size:21px}}
 @media(max-width:390px){.module-grid{grid-template-columns:1fr 1fr}.panel{padding:15px}.balances{gap:8px}}
+
+.workspace{grid-column:span 12;display:none}.workspace.active{display:block}
+.workspace-nav{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+.workspace-nav button{border:1px solid var(--line);background:#091a2b;color:#cfe5fb;border-radius:10px;padding:9px 12px;font-size:11px;font-weight:700}
+.workspace-nav button.active{background:#0c4772;border-color:#328ed0;color:#fff}
+.workspace-content{display:grid;gap:12px}.work-card{border:1px solid var(--line);background:#08192a;border-radius:13px;padding:14px}
+.work-card h3{font:700 13px "Space Grotesk";margin:0 0 7px}.work-card p{font-size:12px;line-height:1.6;color:#c2d2e4;margin:6px 0}
+.work-meta{font-size:10px;color:var(--muted);margin-top:8px}
+.work-form{display:grid;gap:9px;margin-bottom:14px}.work-form input,.work-form textarea,.work-form select{width:100%;border:1px solid var(--line);border-radius:9px;background:#061424;color:white;padding:11px;font:12px Inter}.work-form textarea{min-height:85px;resize:vertical}
+.work-form .btn{justify-self:start}.work-empty{font-size:12px;color:var(--muted);padding:12px 0}
+.module{cursor:pointer}.module:focus{outline:2px solid var(--sky);outline-offset:2px}
 </style></head>
 <body>
 <header><div class="brand"><img src="https://i.postimg.cc/25ybsY08/1782158628703.jpg" alt=""><div>DALZON ENTREPRISE<small>BUREAU NUMÉRIQUE</small></div></div><div class="header-right"><span class="user" id="userName">Chargement…</span><button class="btn" id="logout"><i class="fa-solid fa-arrow-right-from-bracket"></i> Déconnexion</button></div></header>
@@ -43,6 +54,13 @@ main{width:min(1160px,calc(100% - 36px));margin:34px auto 70px}.welcome{display:
 <div class="module"><i class="fa-solid fa-video"></i><strong>Réunions</strong><small>Ordres du jour et comptes rendus.</small><span class="soon">À construire</span></div>
 <div class="module"><i class="fa-solid fa-user-shield"></i><strong>Administration</strong><small>Gestion des accès et des membres.</small><span class="soon">Selon autorisation</span></div>
 </div></section>
+
+<section class="panel workspace" id="workspace">
+ <div class="panel-head"><div><div class="eyebrow">Applications connectées</div><h2 id="workspaceTitle">Espace de travail</h2></div><button class="btn" id="workspaceClose">Fermer</button></div>
+ <div class="workspace-nav" id="workspaceNav">
+  <button data-tab="directory">Membres</button><button data-tab="forum">Forum</button><button data-tab="announcements">Annonces</button><button data-tab="tasks">Tâches</button><button data-tab="projects">Projets</button><button data-tab="events">Calendrier</button><button data-tab="notifications">Notifications</button>
+ </div><div class="workspace-content" id="workspaceContent"><div class="loading">Choisissez une application.</div></div>
+</section>
 <section class="panel admin" id="companyPanel" hidden><div class="panel-head"><h2><i class="fa-solid fa-building-shield"></i> Compte officiel — versement aux membres</h2><span class="pill">Administration</span></div><p class="sub">Les crédits sont envoyés depuis le portefeuille TESTE de ce compte officiel vers le numéro TESTE du membre. Vérifiez toujours le bénéficiaire et le montant avant validation.</p><form id="sendForm" class="formrow" style="margin-top:17px"><div class="field"><label for="recipient">Numéro de compte TESTE du membre (8 chiffres)</label><input id="recipient" inputmode="numeric" pattern="[0-9]{8}" maxlength="8" placeholder="12345678" required></div><div class="field"><label for="amount">Montant</label><input id="amount" type="number" min="0.01" step="0.01" placeholder="10.00" required></div><div class="field"><label for="currency">Devise</label><select id="currency"><option value="USD">USD</option><option value="CDF">CDF</option></select></div><button class="btn primary" id="sendBtn" type="submit"><i class="fa-solid fa-paper-plane"></i> Verser</button></form><p class="note">Cette fonction utilise le transfert interne TESTE existant. Elle ne réalise aucun paiement bancaire ni transfert Mobile Money réel. Le compte doit être configuré comme Super Admin et être connecté avec l'adresse officielle.</p><div class="notice" id="sendNotice" role="status"></div></section>
 </div></main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="/supabase-config.js"></script>
@@ -89,6 +107,76 @@ $('sendForm').addEventListener('submit',async e=>{
  }catch(err){notice(err.message||'Le versement a échoué. Vérifiez le compte, le rôle et le solde.',true);}
  finally{btn.disabled=false;btn.innerHTML='<i class="fa-solid fa-paper-plane"></i> Verser';}
 });
+
+const workRoot=$('workspaceContent');let activeTab='directory';
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dateLabel=v=>v?new Date(v).toLocaleString('fr-FR'):'';
+function workCard(title,body,meta=''){return '<article class="work-card"><h3>'+esc(title)+'</h3><p>'+esc(body)+'</p>'+(meta?'<div class="work-meta">'+esc(meta)+'</div>':'')+'</article>';}
+function workEmpty(msg){return '<div class="work-empty">'+esc(msg)+'</div>';}
+async function workQuery(table,select='*',order='created_at'){
+ const {data,error}=await client.from(table).select(select).order(order,{ascending:false}).limit(50);
+ if(error)throw error;return data||[];
+}
+function workForm(fields,button='Publier'){
+ return '<form class="work-form" id="workForm">'+fields+'<button class="btn primary" type="submit">'+esc(button)+'</button><div class="muted" id="workFeedback" role="status"></div></form>';
+}
+function field(name,placeholder,type='text'){return '<input name="'+name+'" placeholder="'+esc(placeholder)+'" type="'+type+'" required>';}
+function area(name,placeholder){return '<textarea name="'+name+'" placeholder="'+esc(placeholder)+'" required></textarea>';}
+async function openWork(tab){
+ activeTab=tab;$('workspace').classList.add('active');$('workspaceTitle').textContent=({directory:'Annuaire des membres',forum:'Forum interne',announcements:'Annonces officielles',tasks:'Tâches et missions',projects:"Projets d’équipe",events:'Calendrier et événements',notifications:'Notifications'})[tab]||'Espace de travail';
+ document.querySelectorAll('#workspaceNav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));
+ workRoot.innerHTML='<div class="loading">Chargement…</div>';
+ try{
+  let rows=[],html='';
+  if(tab==='directory'){
+   rows=await workQuery('dalzon_members','user_id,email,full_name,role,status','full_name');
+   html=rows.map(x=>workCard(x.full_name||'Membre DALZON',x.email||'Adresse non renseignée','Rôle : '+x.role+' · '+(x.status==='active'?'Actif':'Suspendu'))).join('')||workEmpty('Aucun membre disponible.');
+  }else if(tab==='forum'){
+   rows=await workQuery('dalzon_forum_posts','id,title,content,author_id,is_pinned,created_at');
+   html=workForm(field('title','Titre du sujet')+area('content','Votre publication…'),'Publier le sujet')+rows.map(x=>workCard((x.is_pinned?'📌 ':'')+x.title,x.content,dateLabel(x.created_at))).join('')||workEmpty('Aucune discussion pour le moment.');
+  }else if(tab==='announcements'){
+   rows=await client.from('dalzon_announcements').select('id,title,content,published,published_at,created_at').eq('published',true).order('published_at',{ascending:false}).limit(50);
+   if(rows.error)throw rows.error;
+   html=rows.data.map(x=>workCard(x.title,x.content,'Publié le '+dateLabel(x.published_at||x.created_at))).join('')||workEmpty('Aucune annonce publiée.');
+  }else if(tab==='tasks'){
+   rows=await workQuery('dalzon_tasks','id,title,description,status,priority,due_date,assigned_to');
+   html=workForm(field('title','Intitulé de la tâche')+area('description','Description (facultative)').replace(' required','')+field('due_date','Date limite','date'),'Créer la tâche')+rows.map(x=>workCard(x.title,(x.description||'')+' · '+x.status+' · priorité '+x.priority,x.due_date?'Échéance : '+x.due_date:'Sans échéance')).join('')||workEmpty('Aucune tâche enregistrée.');
+  }else if(tab==='projects'){
+   rows=await workQuery('dalzon_projects','id,title,description,status,start_date,due_date');
+   html=rows.map(x=>workCard(x.title,x.description||'Aucune description','État : '+x.status+(x.due_date?' · échéance '+x.due_date:''))).join('')||workEmpty('Aucun projet enregistré.');
+  }else if(tab==='events'){
+   rows=await workQuery('dalzon_events','id,title,description,location,starts_at,ends_at','starts_at');
+   html=workForm(field('title','Nom de l’événement')+area('description','Description')+field('location','Lieu')+field('starts_at','Date et heure de début','datetime-local'),'Créer l’événement')+rows.map(x=>workCard(x.title,(x.description||'')+(x.location?' · '+x.location:''),dateLabel(x.starts_at))).join('')||workEmpty('Aucun événement programmé.');
+  }else if(tab==='notifications'){
+   rows=await workQuery('dalzon_notifications','id,title,message,type,read_at,created_at');
+   html=rows.map(x=>workCard(x.title,x.message,(x.read_at?'Lu':'Non lu')+' · '+dateLabel(x.created_at))).join('')||workEmpty('Aucune notification.');
+  }
+  workRoot.innerHTML=html;
+  const form=$('workForm');
+  if(form)form.addEventListener('submit',async e=>{
+   e.preventDefault();const fd=new FormData(form);const vals=Object.fromEntries(fd.entries());const feedback=$('workFeedback');
+   try{
+    let table,payload;
+    if(activeTab==='forum'){table='dalzon_forum_posts';payload={title:vals.title.trim(),content:vals.content.trim(),author_id:user.id};}
+    else if(activeTab==='tasks'){table='dalzon_tasks';payload={title:vals.title.trim(),description:vals.description?.trim()||null,due_date:vals.due_date||null,assigned_by:user.id,status:'todo',priority:'normal'};}
+    else if(activeTab==='events'){table='dalzon_events';payload={title:vals.title.trim(),description:vals.description?.trim()||null,location:vals.location?.trim()||null,starts_at:new Date(vals.starts_at).toISOString(),created_by:user.id};}
+    else return;
+    const {error}=await client.from(table).insert(payload);if(error)throw error;
+    await openWork(activeTab);
+   }catch(err){feedback.textContent=err.message||'Enregistrement impossible.';feedback.style.color='#ffb4be';}
+  });
+ }catch(err){workRoot.innerHTML='<div class="work-empty">Impossible de charger ce module : '+esc(err.message||'Erreur Supabase')+'. Vérifiez les autorisations RLS.</div>';}
+}
+document.querySelectorAll('.module').forEach((el,i)=>{
+ const tabs=['directory','forum','documents','directory','documents','events','tasks','projects','announcements','notifications','events','directory'];
+ const tab=tabs[i];if(!tab)return;
+ el.setAttribute('role','button');el.setAttribute('tabindex','0');
+ const activate=()=>{if(tab==='documents'){openWork('directory');return;}openWork(tab);};
+ el.addEventListener('click',activate);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();activate();}});
+});
+$('workspaceNav').addEventListener('click',e=>{const b=e.target.closest('button[data-tab]');if(b)openWork(b.dataset.tab);});
+$('workspaceClose').addEventListener('click',()=>$('workspace').classList.remove('active'));
+
 load().catch(err=>{console.error(err);$('accountLine').textContent='Impossible de charger les données : '+(err.message||'erreur de connexion');$('history').textContent='Les données TESTE ne sont pas accessibles.';});
 })();
 </script></body></html>
