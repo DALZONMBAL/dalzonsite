@@ -136,8 +136,11 @@ async function openWork(tab){
   }
   if(tab==='forum'){
    const posts=await rows('dalzon_forum_posts','id,title,content,author_id,is_pinned,created_at');
+   const postIds=posts.map(p=>p.id);let comments=[];
+   if(postIds.length){const cr=await client.from('dalzon_forum_comments').select('id,post_id,author_id,content,created_at').in('post_id',postIds).order('created_at',{ascending:true});if(cr.error)throw cr.error;comments=cr.data||[];}
    html=form(input('title','Titre du sujet')+textarea('content','Présentez votre sujet…'),'Publier le sujet')+
    posts.map(p=>card((p.is_pinned?'📌 ':'')+p.title,p.content,dateLabel(p.created_at)+ ' · '+p.author_id,
+    comments.filter(c=>c.post_id===p.id).map(c=>'<div class="work-meta" style="border-top:1px solid var(--line);padding-top:8px">'+esc(c.content)+' · '+dateLabel(c.created_at)+'</div>').join('')+
     '<form class="work-form comment-form" data-post="'+p.id+'">'+textarea('content','Écrire un commentaire…')+'<button class="btn" type="submit">Commenter</button></form>')).join('')||empty('Aucune discussion.');
   }
   if(tab==='announcements'){
@@ -158,7 +161,7 @@ async function openWork(tab){
   }
   if(tab==='events'||tab==='meetings'){
    const meetings=tab==='meetings';
-   html=form(input('title',meetings?'Objet de la réunion':'Nom de l’événement')+textarea('description','Description / ordre du jour',false)+input('location','Lieu ou lien de réunion',false)+input('starts_at','Date et heure','datetime-local')+input('ends_at','Fin (facultatif)','datetime-local',false),meetings?'Programmer la réunion':'Créer l’événement')+
+   html=form(input('title',meetings?'Objet de la réunion':'Nom de l’événement')+textarea('description','Description / ordre du jour',false)+input('location','Lieu ou lien de réunion','text',false)+input('starts_at','Date et heure','datetime-local')+input('ends_at','Fin (facultatif)','datetime-local',false),meetings?'Programmer la réunion':'Créer l’événement')+
    (await rows('dalzon_events','id,title,description,location,starts_at,ends_at,created_by','starts_at')).filter(e=>meetings?/réunion|reunion/i.test(e.title):true).map(e=>card(e.title,e.description||'—',(e.location||'Lieu non précisé')+' · '+dateLabel(e.starts_at)+(e.ends_at?' → '+dateLabel(e.ends_at):''))).join('')||empty(meetings?'Aucune réunion programmée.':'Aucun événement.');
   }
   if(tab==='notifications'){
