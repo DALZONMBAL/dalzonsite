@@ -1,11 +1,9 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#08111f">
-  <meta name="robots" content="noindex, nofollow">
-  <title>Espace membre | DALZON ENTERPRISE</title>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#08111f"><meta name="robots" content="noindex, nofollow">
+  <title>Espace membre | DALZON ENTREPRISE</title>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -25,45 +23,25 @@
     @media(max-width:480px){body{padding:17px}.card{padding:25px 21px;border-radius:22px}.brand{margin-bottom:25px}}
   </style>
 </head>
-<body>
-  <main class="wrap">
-    <a class="back" href="/"><i class="fa-solid fa-arrow-left"></i> Retour au site officiel</a>
-    <section class="card">
-      <div class="brand">
-        <img src="https://i.postimg.cc/25ybsY08/1782158628703.jpg" alt="Logo DALZON ENTERPRISE">
-        <div><strong>DALZON ENTERPRISE</strong><span>Espace officiel des membres</span></div>
-      </div>
-      <div class="eyebrow">Accès sécurisé</div>
-      <h1>Bienvenue dans votre espace.</h1>
-      <p class="intro">Connectez-vous avec les identifiants qui vous ont été communiqués par l'administration de DALZON ENTERPRISE.</p>
-      <form id="loginForm">
-        <label for="email">Adresse e-mail</label>
-        <div class="field"><input id="email" type="email" autocomplete="username" placeholder="nom@exemple.com" required></div>
-        <label for="password">Mot de passe</label>
-        <div class="field password"><input id="password" type="password" autocomplete="current-password" placeholder="Votre mot de passe" required><button class="toggle" id="togglePassword" type="button" aria-label="Afficher le mot de passe"><i class="fa-regular fa-eye"></i></button></div>
-        <button class="submit" id="submitBtn" type="submit">Se connecter <i class="fa-solid fa-arrow-right"></i></button>
-      </form>
-      <div class="links"><button id="forgotBtn" type="button">Mot de passe oublié ?</button><a href="mailto:Info.dalzon@gmail.com">Contacter l'administration</a></div>
-      <div class="notice" id="notice" role="status" aria-live="polite"></div>
-      <div class="config-warning" id="configWarning">La connexion sécurisée doit encore être reliée au projet Supabase de DALZON ENTERPRISE. L'interface est installée, mais aucun compte ne peut être authentifié avant cette configuration.</div>
-      <div class="secure"><i class="fa-solid fa-shield-halved"></i> Connexion protégée · DALZON ENTERPRISE</div>
-    </section>
-    <p class="foot">© <span id="year"></span> DALZON ENTERPRISE. Tous droits réservés.</p>
-  </main>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="/supabase-config.js"></script>
-  <script>
-    const $=id=>document.getElementById(id);
-    const notice=(message,error=false)=>{$('notice').textContent=message;$('notice').className='notice show'+(error?' error':'');};
-    $('year').textContent=new Date().getFullYear();
-    $('togglePassword').addEventListener('click',()=>{const p=$('password');p.type=p.type==='password'?'text':'password';$('togglePassword').innerHTML=p.type==='password'?'<i class="fa-regular fa-eye"></i>':'<i class="fa-regular fa-eye-slash"></i>';});
-    const cfg=window.DALZON_SUPABASE_CONFIG;
-    const configured=cfg&&cfg.url&&cfg.anonKey&&/^https:\/\//.test(cfg.url)&&!String(cfg.anonKey).includes('REMPLACER');
-    let client=null;
-    if(configured&&window.supabase){client=window.supabase.createClient(cfg.url,cfg.anonKey);}
-    else{$('configWarning').classList.add('show');$('submitBtn').disabled=true;}
-    $('loginForm').addEventListener('submit',async e=>{e.preventDefault();if(!client)return;const btn=$('submitBtn');btn.disabled=true;btn.textContent='Connexion en cours…';try{const {data,error}=await client.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error)throw error;if(data.session){notice('Connexion réussie. Votre espace membre sera activé après la mise en place du tableau de bord.');$('password').value='';}}catch(err){notice(err.message==='Invalid login credentials'?'Adresse e-mail ou mot de passe incorrect.':(err.message||'Connexion impossible. Réessayez.'),true);}finally{btn.disabled=false;btn.innerHTML='Se connecter <i class="fa-solid fa-arrow-right"></i>'; }});
-    $('forgotBtn').addEventListener('click',async()=>{if(!client){notice('La connexion doit d’abord être reliée à Supabase.',true);return;}const email=$('email').value.trim();if(!email){notice('Saisissez votre adresse e-mail pour recevoir le lien de réinitialisation.',true);$('email').focus();return;}try{const {error}=await client.auth.resetPasswordForEmail(email,{redirectTo:location.origin+'/membre/'});if(error)throw error;notice('Si cette adresse correspond à un compte, un lien de réinitialisation lui sera envoyé.');}catch(err){notice(err.message||'Impossible d’envoyer le lien.',true);}});
-  </script>
-</body>
-</html>
+<body><main class="wrap">
+<a class="back" href="/"><i class="fa-solid fa-arrow-left"></i> Retour au site officiel</a>
+<section class="card"><div class="brand"><img src="https://i.postimg.cc/25ybsY08/1782158628703.jpg" alt="Logo DALZON ENTERPRISE"><div><strong>DALZON ENTERPRISE</strong><span>Espace officiel des membres</span></div></div>
+<div class="eyebrow">Accès sécurisé</div><h1>Bienvenue dans votre espace.</h1>
+<p class="intro">Utilisez exactement l'adresse e-mail et le mot de passe de votre compte TESTE. Aucun second compte n'est nécessaire.</p>
+<form id="loginForm"><label for="email">Adresse e-mail</label><div class="field"><input id="email" type="email" autocomplete="username" placeholder="nom@exemple.com" required></div>
+<label for="password">Mot de passe</label><div class="field password"><input id="password" type="password" autocomplete="current-password" placeholder="Votre mot de passe" required><button class="toggle" id="togglePassword" type="button" aria-label="Afficher le mot de passe"><i class="fa-regular fa-eye"></i></button></div>
+<button class="submit" id="submitBtn" type="submit">Se connecter <i class="fa-solid fa-arrow-right"></i></button></form>
+<div class="links"><button id="forgotBtn" type="button">Mot de passe oublié ?</button><a href="mailto:Info.dalzon@gmail.com">Contacter l'administration</a></div>
+<div class="notice" id="notice" role="status" aria-live="polite"></div><div class="config-warning" id="configWarning">La configuration de connexion Supabase est indisponible. Réessayez plus tard ou contactez l'administration.</div>
+<div class="secure"><i class="fa-solid fa-shield-halved"></i> Connexion protégée · DALZON ENTREPRISE</div></section>
+<p class="foot">© <span id="year"></span> DALZON ENTREPRISE. Tous droits réservés.</p></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="/supabase-config.js"></script>
+<script>
+const $=id=>document.getElementById(id);const notice=(message,error=false)=>{$('notice').textContent=message;$('notice').className='notice show'+(error?' error':'');};$('year').textContent=new Date().getFullYear();
+$('togglePassword').addEventListener('click',()=>{const p=$('password');p.type=p.type==='password'?'text':'password';$('togglePassword').innerHTML=p.type==='password'?'<i class="fa-regular fa-eye"></i>':'<i class="fa-regular fa-eye-slash"></i>';});
+const cfg=window.DALZON_SUPABASE_CONFIG;const configured=cfg&&cfg.url&&cfg.anonKey&&/^https:\/\//.test(cfg.url);let client=null;
+if(configured&&window.supabase){client=window.supabase.createClient(cfg.url,cfg.anonKey);client.auth.getSession().then(({data})=>{if(data.session)location.replace('/membre/dashboard.html');});}
+else{$('configWarning').classList.add('show');$('submitBtn').disabled=true;}
+$('loginForm').addEventListener('submit',async e=>{e.preventDefault();if(!client)return;const btn=$('submitBtn');btn.disabled=true;btn.textContent='Connexion en cours…';try{const {data,error}=await client.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error)throw error;if(data.session){location.replace('/membre/dashboard.html');}}catch(err){notice(err.message==='Invalid login credentials'?'Adresse e-mail ou mot de passe incorrect.':(err.message||'Connexion impossible. Réessayez.'),true);}finally{btn.disabled=false;btn.innerHTML='Se connecter <i class="fa-solid fa-arrow-right"></i>'; }});
+$('forgotBtn').addEventListener('click',async()=>{if(!client){notice('La connexion Supabase est indisponible.',true);return;}const email=$('email').value.trim();if(!email){notice('Saisissez votre adresse e-mail pour recevoir le lien de réinitialisation.',true);$('email').focus();return;}try{const {error}=await client.auth.resetPasswordForEmail(email,{redirectTo:location.origin+'/membre/'});if(error)throw error;notice('Si cette adresse correspond à un compte, un lien de réinitialisation lui sera envoyé.');}catch(err){notice(err.message||'Impossible d’envoyer le lien.',true);}});
+</script></body></html>
