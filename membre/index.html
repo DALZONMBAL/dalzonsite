@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#08111f">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Espace membre | DALZON ENTERPRISE</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <style>
+    :root{color-scheme:dark;--bg:#06101d;--panel:rgba(13,27,45,.82);--line:rgba(111,177,255,.18);--text:#f4f8ff;--muted:#9aabc0;--blue:#1685ff}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:Inter,sans-serif;color:var(--text);background:radial-gradient(circle at 15% 15%,rgba(0,162,255,.17),transparent 32%),radial-gradient(circle at 90% 85%,rgba(104,83,255,.16),transparent 30%),var(--bg);display:grid;place-items:center;padding:24px}
+    body:before{content:"";position:fixed;inset:0;pointer-events:none;background-image:linear-gradient(rgba(95,160,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(95,160,255,.035) 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(#000,transparent 85%)}
+    .wrap{width:min(100%,460px);position:relative}.back{display:inline-flex;align-items:center;gap:9px;color:var(--muted);text-decoration:none;font-size:13px;margin:0 0 20px 5px}.back:hover{color:#fff}
+    .card{border:1px solid var(--line);background:var(--panel);backdrop-filter:blur(24px);border-radius:26px;padding:34px;box-shadow:0 28px 90px #0007}
+    .brand{display:flex;align-items:center;gap:13px;margin-bottom:30px}.brand img{width:52px;height:52px;border-radius:14px;object-fit:cover}.brand strong{display:block;font:700 17px "Space Grotesk",sans-serif;letter-spacing:.2px}.brand span{display:block;color:var(--muted);font-size:10px;letter-spacing:2px;text-transform:uppercase;margin-top:4px}
+    .eyebrow{color:#69b7ff;font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase;margin-bottom:10px}h1{font:700 clamp(27px,7vw,34px) "Space Grotesk",sans-serif;letter-spacing:-1.2px;margin:0 0 9px}.intro{color:var(--muted);font-size:13px;line-height:1.7;margin:0 0 26px}
+    label{display:block;font-size:12px;font-weight:600;margin:17px 0 8px}.field{position:relative}.field input{width:100%;height:49px;border:1px solid var(--line);border-radius:13px;background:rgba(2,10,20,.55);color:#fff;padding:0 14px;font:14px Inter;outline:none}.field input:focus{border-color:#258cff;box-shadow:0 0 0 3px #1685ff20}.password input{padding-right:48px}.toggle{position:absolute;right:7px;top:6px;width:37px;height:37px;border:0;background:transparent;color:var(--muted);cursor:pointer}
+    .submit{width:100%;height:49px;margin-top:23px;border:0;border-radius:13px;background:linear-gradient(110deg,#0878ff,#6559ed);color:white;font-weight:700;font-size:13px;cursor:pointer;box-shadow:0 12px 26px #0878ff30}.submit:disabled{opacity:.65;cursor:wait}
+    .links{display:flex;justify-content:space-between;gap:12px;margin-top:18px;font-size:12px}.links button{border:0;background:none;color:#7dbdff;font:inherit;cursor:pointer;padding:0}.links a{color:var(--muted);text-decoration:none}.notice{display:none;margin-top:17px;padding:12px 13px;border-radius:12px;font-size:12px;line-height:1.6;background:#102943;border:1px solid var(--line);color:#dceeff}.notice.show{display:block}.notice.error{background:#351b25;border-color:#7d354b;color:#ffdce5}
+    .config-warning{display:none;margin-top:18px;padding:13px;border:1px solid #8a6a2c;background:#332913;color:#ffe4a6;border-radius:12px;font-size:12px;line-height:1.6}.config-warning.show{display:block}.foot{text-align:center;color:#71849b;font-size:10px;margin:19px 0 0}.secure{display:flex;align-items:center;justify-content:center;gap:7px;color:#8da2b9;font-size:11px;margin-top:20px}
+    @media(max-width:480px){body{padding:17px}.card{padding:25px 21px;border-radius:22px}.brand{margin-bottom:25px}}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <a class="back" href="/"><i class="fa-solid fa-arrow-left"></i> Retour au site officiel</a>
+    <section class="card">
+      <div class="brand">
+        <img src="https://i.postimg.cc/25ybsY08/1782158628703.jpg" alt="Logo DALZON ENTERPRISE">
+        <div><strong>DALZON ENTERPRISE</strong><span>Espace officiel des membres</span></div>
+      </div>
+      <div class="eyebrow">Accès sécurisé</div>
+      <h1>Bienvenue dans votre espace.</h1>
+      <p class="intro">Connectez-vous avec les identifiants qui vous ont été communiqués par l'administration de DALZON ENTERPRISE.</p>
+      <form id="loginForm">
+        <label for="email">Adresse e-mail</label>
+        <div class="field"><input id="email" type="email" autocomplete="username" placeholder="nom@exemple.com" required></div>
+        <label for="password">Mot de passe</label>
+        <div class="field password"><input id="password" type="password" autocomplete="current-password" placeholder="Votre mot de passe" required><button class="toggle" id="togglePassword" type="button" aria-label="Afficher le mot de passe"><i class="fa-regular fa-eye"></i></button></div>
+        <button class="submit" id="submitBtn" type="submit">Se connecter <i class="fa-solid fa-arrow-right"></i></button>
+      </form>
+      <div class="links"><button id="forgotBtn" type="button">Mot de passe oublié ?</button><a href="mailto:Info.dalzon@gmail.com">Contacter l'administration</a></div>
+      <div class="notice" id="notice" role="status" aria-live="polite"></div>
+      <div class="config-warning" id="configWarning">La connexion sécurisée doit encore être reliée au projet Supabase de DALZON ENTERPRISE. L'interface est installée, mais aucun compte ne peut être authentifié avant cette configuration.</div>
+      <div class="secure"><i class="fa-solid fa-shield-halved"></i> Connexion protégée · DALZON ENTERPRISE</div>
+    </section>
+    <p class="foot">© <span id="year"></span> DALZON ENTERPRISE. Tous droits réservés.</p>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="/supabase-config.js"></script>
+  <script>
+    const $=id=>document.getElementById(id);
+    const notice=(message,error=false)=>{$('notice').textContent=message;$('notice').className='notice show'+(error?' error':'');};
+    $('year').textContent=new Date().getFullYear();
+    $('togglePassword').addEventListener('click',()=>{const p=$('password');p.type=p.type==='password'?'text':'password';$('togglePassword').innerHTML=p.type==='password'?'<i class="fa-regular fa-eye"></i>':'<i class="fa-regular fa-eye-slash"></i>';});
+    const cfg=window.DALZON_SUPABASE_CONFIG;
+    const configured=cfg&&cfg.url&&cfg.anonKey&&/^https:\/\//.test(cfg.url)&&!String(cfg.anonKey).includes('REMPLACER');
+    let client=null;
+    if(configured&&window.supabase){client=window.supabase.createClient(cfg.url,cfg.anonKey);}
+    else{$('configWarning').classList.add('show');$('submitBtn').disabled=true;}
+    $('loginForm').addEventListener('submit',async e=>{e.preventDefault();if(!client)return;const btn=$('submitBtn');btn.disabled=true;btn.textContent='Connexion en cours…';try{const {data,error}=await client.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error)throw error;if(data.session){notice('Connexion réussie. Votre espace membre sera activé après la mise en place du tableau de bord.');$('password').value='';}}catch(err){notice(err.message==='Invalid login credentials'?'Adresse e-mail ou mot de passe incorrect.':(err.message||'Connexion impossible. Réessayez.'),true);}finally{btn.disabled=false;btn.innerHTML='Se connecter <i class="fa-solid fa-arrow-right"></i>'; }});
+    $('forgotBtn').addEventListener('click',async()=>{if(!client){notice('La connexion doit d’abord être reliée à Supabase.',true);return;}const email=$('email').value.trim();if(!email){notice('Saisissez votre adresse e-mail pour recevoir le lien de réinitialisation.',true);$('email').focus();return;}try{const {error}=await client.auth.resetPasswordForEmail(email,{redirectTo:location.origin+'/membre/'});if(error)throw error;notice('Si cette adresse correspond à un compte, un lien de réinitialisation lui sera envoyé.');}catch(err){notice(err.message||'Impossible d’envoyer le lien.',true);}});
+  </script>
+</body>
+</html>
