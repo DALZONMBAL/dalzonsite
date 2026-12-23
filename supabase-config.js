@@ -1,7 +1,7 @@
-// Configuration publique Supabase de l'espace membre DALZON ENTERPRISE.
-// Remplacez ces deux valeurs par celles du projet Supabase.
-// Utilisez uniquement la clé anon/publishable. Ne placez JAMAIS une clé service_role ici.
+// Configuration publique Supabase partagée avec TESTE.
+// La connexion membre utilise les mêmes comptes Auth que TESTE.
+// Clé publique uniquement : ne jamais placer une clé service_role ici.
 window.DALZON_SUPABASE_CONFIG = {
-  url: "https://REMPLACER.supabase.co",
-  anonKey: "REMPLACER_PAR_LA_CLE_ANON_OU_PUBLISHABLE"
+  url: "https://dswomwtdeuuhojchyykd.supabase.co",
+  anonKey: "sb_publishable_6jAEkzvYz-zvFBeDYn0R8Q_-2kFU9Nc"
 };
