@@ -35,13 +35,57 @@
 <div class="notice" id="notice" role="status" aria-live="polite"></div><div class="config-warning" id="configWarning">La configuration de connexion Supabase est indisponible. Réessayez plus tard ou contactez l'administration.</div>
 <div class="secure"><i class="fa-solid fa-shield-halved"></i> Connexion protégée · DALZON ENTREPRISE</div></section>
 <p class="foot">© <span id="year"></span> DALZON ENTREPRISE. Tous droits réservés.</p></main>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="/supabase-config.js"></script>
+<script src="/supabase-config.js"></script>
 <script>
-const $=id=>document.getElementById(id);const notice=(message,error=false)=>{$('notice').textContent=message;$('notice').className='notice show'+(error?' error':'');};$('year').textContent=new Date().getFullYear();
+const $=id=>document.getElementById(id);
+const notice=(message,error=false)=>{$('notice').textContent=message;$('notice').className='notice show'+(error?' error':'');};
+$('year').textContent=new Date().getFullYear();
 $('togglePassword').addEventListener('click',()=>{const p=$('password');p.type=p.type==='password'?'text':'password';$('togglePassword').innerHTML=p.type==='password'?'<i class="fa-regular fa-eye"></i>':'<i class="fa-regular fa-eye-slash"></i>';});
-const cfg=window.DALZON_SUPABASE_CONFIG;const configured=cfg&&cfg.url&&cfg.anonKey&&/^https:\/\//.test(cfg.url);let client=null;
-if(configured&&window.supabase){client=window.supabase.createClient(cfg.url,cfg.anonKey);client.auth.getSession().then(({data})=>{if(data.session)location.replace('/membre/dashboard.html');});}
-else{$('configWarning').classList.add('show');$('submitBtn').disabled=true;}
-$('loginForm').addEventListener('submit',async e=>{e.preventDefault();if(!client)return;const btn=$('submitBtn');btn.disabled=true;btn.textContent='Connexion en cours…';try{const {data,error}=await client.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error)throw error;if(data.session){location.replace('/membre/dashboard.html');}}catch(err){notice(err.message==='Invalid login credentials'?'Adresse e-mail ou mot de passe incorrect.':(err.message||'Connexion impossible. Réessayez.'),true);}finally{btn.disabled=false;btn.innerHTML='Se connecter <i class="fa-solid fa-arrow-right"></i>'; }});
-$('forgotBtn').addEventListener('click',async()=>{if(!client){notice('La connexion Supabase est indisponible.',true);return;}const email=$('email').value.trim();if(!email){notice('Saisissez votre adresse e-mail pour recevoir le lien de réinitialisation.',true);$('email').focus();return;}try{const {error}=await client.auth.resetPasswordForEmail(email,{redirectTo:location.origin+'/membre/'});if(error)throw error;notice('Si cette adresse correspond à un compte, un lien de réinitialisation lui sera envoyé.');}catch(err){notice(err.message||'Impossible d’envoyer le lien.',true);}});
+const cfg=window.DALZON_SUPABASE_CONFIG;
+const configured=cfg&&typeof cfg.url==='string'&&typeof cfg.anonKey==='string'&&/^https:\/\//.test(cfg.url)&&cfg.anonKey.startsWith('sb_publishable_');
+let client=null,loginReady=false;
+function showConfigError(message){$('configWarning').textContent=message;$('configWarning').classList.add('show');$('submitBtn').disabled=true;}
+function loadSdk(url){return new Promise((resolve,reject)=>{const s=document.createElement('script');s.src=url;s.onload=resolve;s.onerror=()=>reject(new Error('SDK indisponible'));document.head.appendChild(s);});}
+async function initialize(){
+ if(!configured){showConfigError('Configuration Supabase invalide. Vérifiez /supabase-config.js.');return;}
+ try{
+  try{await loadSdk('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2');}
+  catch(_){await loadSdk('https://unpkg.com/@supabase/supabase-js@2');}
+  if(!window.supabase?.createClient)throw new Error('La bibliothèque Supabase ne s’est pas chargée.');
+  client=window.supabase.createClient(cfg.url.replace(/\/$/,''),cfg.anonKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+  const health=await fetch(cfg.url.replace(/\/$/,'')+'/auth/v1/health',{method:'GET',headers:{apikey:cfg.anonKey}});
+  if(!health.ok)throw new Error('Supabase a répondu avec le code '+health.status+'. Vérifiez la clé publique et le projet.');
+  loginReady=true;
+  const {data,error}=await client.auth.getSession();
+  if(error)throw error;
+  if(data.session)location.replace('/membre/dashboard.html');
+ }catch(err){
+  const msg=err?.message||'Erreur de connexion.';
+  showConfigError(msg==='Failed to fetch'?'Le navigateur ne parvient pas à joindre Supabase. Vérifiez la connexion Internet ou les restrictions du navigateur, puis réessayez.':msg);
+ }
+}
+initialize();
+$('loginForm').addEventListener('submit',async e=>{
+ e.preventDefault();
+ if(!client||!loginReady){notice('Connexion Supabase pas encore prête. Rechargez la page.',true);return;}
+ const btn=$('submitBtn');btn.disabled=true;btn.textContent='Connexion en cours…';
+ try{
+  const {data,error}=await client.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});
+  if(error)throw error;
+  if(data.session)location.replace('/membre/dashboard.html');
+  else notice('Connexion non confirmée. Réessayez.',true);
+ }catch(err){
+  let msg=err?.message||'Connexion impossible. Réessayez.';
+  if(msg==='Invalid login credentials')msg='Adresse e-mail ou mot de passe incorrect.';
+  else if(msg==='Failed to fetch')msg='Impossible de joindre le serveur de connexion Supabase. Vérifiez Internet et réessayez.';
+  notice(msg,true);
+ }finally{btn.disabled=false;btn.innerHTML='Se connecter <i class="fa-solid fa-arrow-right"></i>';}
+});
+$('forgotBtn').addEventListener('click',async()=>{
+ if(!client||!loginReady){notice('Connexion Supabase indisponible. Rechargez la page.',true);return;}
+ const email=$('email').value.trim();
+ if(!email){notice('Saisissez votre adresse e-mail pour recevoir le lien de réinitialisation.',true);$('email').focus();return;}
+ try{const {error}=await client.auth.resetPasswordForEmail(email,{redirectTo:location.origin+'/membre/'});if(error)throw error;notice('Si cette adresse correspond à un compte, un lien de réinitialisation lui sera envoyé.');}
+ catch(err){notice(err?.message||'Impossible d’envoyer le lien.',true);}
+});
 </script></body></html>
