@@ -168,10 +168,10 @@ async function openWork(tab){
  }catch(err){workRoot.innerHTML='<div class="work-empty">Impossible de charger ce module : '+esc(err.message||'Erreur Supabase')+'. Vérifiez les autorisations RLS.</div>';}
 }
 document.querySelectorAll('.module').forEach((el,i)=>{
- const tabs=['directory','forum','documents','directory','documents','events','tasks','projects','announcements','notifications','events','directory'];
+ const tabs={1:'forum',3:'directory',5:'events',6:'tasks',7:'projects',8:'announcements',9:'notifications',10:'events'};
  const tab=tabs[i];if(!tab)return;
- el.setAttribute('role','button');el.setAttribute('tabindex','0');
- const activate=()=>{if(tab==='documents'){openWork('directory');return;}openWork(tab);};
+ el.style.cursor='pointer';el.setAttribute('role','button');el.setAttribute('tabindex','0');
+ const activate=()=>openWork(tab);
  el.addEventListener('click',activate);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();activate();}});
 });
 $('workspaceNav').addEventListener('click',e=>{const b=e.target.closest('button[data-tab]');if(b)openWork(b.dataset.tab);});
